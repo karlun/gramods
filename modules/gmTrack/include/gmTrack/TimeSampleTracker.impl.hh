@@ -53,7 +53,7 @@ template<class TYPE> void TimeSampleTracker<TYPE>::Impl::processIncoming() {
       !incoming_values.empty() &&  //
       incoming_times.empty()) {
     // keyA, sample1, sample2, sample3, ...
-    GM_DBG2(GM_STR("TimeSampleTracker<" << demangle(typeid(TYPE)) << ">"),
+    GM_DBG1(GM_STR("TimeSampleTracker<" << demangle(typeid(TYPE)) << ">"),
             "processing 1:N:0 where N = " << incoming_values.size());
 
     if (!timed_states.empty())
@@ -67,7 +67,7 @@ template<class TYPE> void TimeSampleTracker<TYPE>::Impl::processIncoming() {
   } else if (incoming_keys.size() == incoming_values.size() && //
              incoming_times.empty()) {
     // keyA, sample1, keyB, sample1, keyA, sample2, keyB, sample2, ...
-    GM_DBG2(GM_STR("TimeSampleTracker<" << demangle(typeid(TYPE)) << ">"),
+    GM_DBG1(GM_STR("TimeSampleTracker<" << demangle(typeid(TYPE)) << ">"),
             "processing N:N:0 where N = " << incoming_keys.size());
 
     if (!timed_states.empty())
@@ -90,7 +90,7 @@ template<class TYPE> void TimeSampleTracker<TYPE>::Impl::processIncoming() {
   } else if (incoming_keys.size() == 1 && //
              incoming_values.size() == incoming_times.size()) {
     // keyA, sample1, time1, sample2, time2, ...
-    GM_DBG2(GM_STR("TimeSampleTracker<" << demangle(typeid(TYPE)) << ">"),
+    GM_DBG1(GM_STR("TimeSampleTracker<" << demangle(typeid(TYPE)) << ">"),
             "processing 1:N:N where N = " << incoming_values.size());
 
     if (!timeless_states.empty())
@@ -117,7 +117,7 @@ template<class TYPE> void TimeSampleTracker<TYPE>::Impl::processIncoming() {
     // keyA, sample1, keyB, sample1, time1, keyA, sample2, keyB, sample2, time2, ...
     const auto N = incoming_times.size();
     const auto M = (incoming_keys.size() / incoming_times.size());
-    GM_DBG2(GM_STR("TimeSampleTracker<" << demangle(typeid(TYPE)) << ">"),
+    GM_DBG1(GM_STR("TimeSampleTracker<" << demangle(typeid(TYPE)) << ">"),
             "processing NM:NM:N where N = " << incoming_times.size()
                                             << " and M = " << M);
 
