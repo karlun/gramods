@@ -74,10 +74,19 @@ template<class TYPE> void TimeSampleTracker<TYPE>::Impl::processIncoming() {
       throw gmCore::PreConditionViolation(
           "Cannot add time to timeless states");
 
-    for (size_t idx = 0; idx < incoming_keys.size(); ++idx)
-      timeless_states.push_back(State {{incoming_keys.at(idx), //
-                                        {.value = incoming_values.at(idx)}}});
+    std::unordered_set<std::string> seen_keys;
+    timeless_states.push_back({});
 
+    for (size_t idx = 0; idx < incoming_keys.size(); ++idx) {
+      const auto &key = incoming_keys.at(idx);
+      if (seen_keys.contains(key)) {
+        seen_keys.clear();
+        timeless_states.push_back({});
+      }
+
+      timeless_states.back().insert({key, {.value = incoming_values.at(idx)}});
+      seen_keys.insert(key);
+    }
   } else if (incoming_keys.size() == 1 && //
              incoming_values.size() == incoming_times.size()) {
     // keyA, sample1, time1, sample2, time2, ...
