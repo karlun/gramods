@@ -781,13 +781,18 @@ bool SyncNode::Impl::initialize() {
   asio::ip::tcp::resolver::results_type bind_endpoints;
   {
     std::string address = peer_addresses[local_peer_idx];
-    GM_DBG1("SyncNode", local_peer_idx << " Bind address " << address);
+    GM_DBG1("SyncNode", local_peer_idx << " Bind address '" << address << "'");
 
     std::string host;
     std::string port;
     split_address_service(address, host, port);
 
     bind_endpoints = resolver.resolve(host, port);
+    if (bind_endpoints.empty()) {
+      GM_ERR("SyncNode",
+             local_peer_idx << " Cannot resolve " << host << ":" << port);
+      throw gmCore::InvalidArgument("Cannot resolve peer address");
+    }
 
     for (auto end : bind_endpoints)
       GM_DBG2("SyncNode", local_peer_idx << " Resolved "
@@ -801,12 +806,9 @@ bool SyncNode::Impl::initialize() {
       (io_context, *bind_endpoints.begin());
   }
 
-  if (alpha_peers.size() < local_peer_idx)
-    accept();
+  if (alpha_peers.size() < local_peer_idx) accept();
 
-  for (auto peer : beta_peers) {
-    peer->connect();
-  }
+  for (auto peer : beta_peers) peer->connect();
 
   io_thread = std::thread([this](){ this->runContext(); });
 
