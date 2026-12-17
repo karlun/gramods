@@ -66,9 +66,11 @@ KeyChangeTracker<TYPE>::Impl::get() {
     typename TrackerBase<TYPE>::State rstate;
 
     for (const auto &s : state.value()) {
+
       if (!mappings.contains(s.first) || retain) rstate[s.first] = s.second;
-      for (auto it = mappings.find(s.first); it != mappings.end(); ++it)
-        rstate[it->second] = s.second;
+
+      auto [begin, end] = mappings.equal_range(s.first);
+      for (auto it = begin; it != end; ++it) rstate[it->second] = s.second;
     }
 
     TrackerBase<TYPE>::merge(acc, rstate);

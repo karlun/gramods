@@ -27,7 +27,6 @@ void addConsoleMessageSinks() {
   std::shared_ptr<gmCore::LogFileMessageSink> lfms =
       std::make_shared<gmCore::LogFileMessageSink>();
   lfms->setLogFilePath("gramods.log");
-  lfms->setAppend(true);
   lfms->setLevel(5);
   lfms->initialize();
 #endif
